@@ -1,19 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  --bg-white: #ffffff;
-  --bg-ice-soft: #f0f6fc;
-  --bg-ice-tint: #e4effa;
-  --bg-wine-soft: #f9edf0;
-  --border-ice: #d4e4f4;
-  --border-wine: #e5c2cc;
-  --wine-light: #b85c74;
-  --wine-deep: #6e0e2a;
-  --wine-hover: #8e183a;
-  --navy-deep: #0b1f3a;
-  --navy-mid: #1d4e89;
-  --slate-body: #334155;
-  --slate-muted: #64748b;
+  /* Dark theme palette sampled from colleague's SISSA template */
+  --dark-bg: #111a2c;
+  --dark-surface: #19243a;
+  --dark-border: #2b3b58;
+  --dark-divider: #26344d;
+  --dark-text: #f5f7fa;
+  --dark-muted: #a5b2c6;
+  --dark-mint: #4ce0c2;
+  --dark-coral: #f47c5e;
+  --dark-periwinkle: #a5b8fa;
+
+  /* Light theme palette sampled from colleague's SISSA template */
+  --light-bg: #f5f2eb;
+  --light-surface: #fcfbfa;
+  --light-border: #dfdbd2;
+  --light-divider: #ddd8ce;
+  --light-text: #111a2c;
+  --light-muted: #525b69;
+  --light-teal: #1b7a6e;
+  --light-terracotta: #c85a3f;
+  --light-periwinkle: #788ce3;
 }
 
 @layer base {
@@ -27,12 +35,8 @@
 
   body {
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color: var(--navy-deep);
-    background:
-      radial-gradient(circle at 8% 12%, rgba(228, 239, 250, 0.95) 0%, transparent 45%),
-      radial-gradient(circle at 92% 86%, rgba(249, 237, 240, 0.92) 0%, transparent 46%),
-      linear-gradient(135deg, #ffffff 0%, #f0f6fc 48%, #f9edf0 100%);
-    background-attachment: fixed;
+    background-color: var(--dark-bg);
+    color: var(--dark-text);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow: hidden;
@@ -51,28 +55,22 @@
   .font-mono {
     font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
-
-  ::selection {
-    background-color: #f9edf0;
-    color: #6e0e2a;
-  }
 }
 
-/* Custom subtle scrollbars for modal or overflow areas */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f0f6fc;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd8e8;
+  background: rgba(165, 178, 198, 0.35);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #b85c74;
+  background: rgba(76, 224, 194, 0.55);
 }
