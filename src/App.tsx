@@ -205,7 +205,9 @@ export function App() {
                   : 'bg-[#FCFBFA] border-[#DFDBD2] text-[#1B7A6E]'
               }`}
             >
-              {currentSlide.speakerGroup}
+              {currentSlide.speakerGroup === 'KaryneAgente'
+                ? 'Karyne · Agente AVA'
+                : currentSlide.speakerGroup}
             </span>
             <span className={isDark ? 'text-[#64748B]' : 'text-[#94A3B8]'}>•</span>
             <span className={isDark ? 'text-[#A5B2C6]' : 'text-[#525B69]'}>

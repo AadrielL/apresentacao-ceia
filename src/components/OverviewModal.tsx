@@ -17,6 +17,7 @@ const GROUPS: { key: SpeakerGroup; label: string }[] = [
   { key: 'Karyne', label: '02 · Karyne · Conferências e GitLab' },
   { key: 'Adriel', label: '03 · Adriel · PostgreSQL e Docker' },
   { key: 'Rayssa', label: '04 · Rayssa · Agentes e OULAD' },
+  { key: 'KaryneAgente', label: '04B · Karyne · Agente de Engajamento AVA' },
   { key: 'Kenneth', label: '05 · Kenneth · Agente de Calendário & Demo' },
 ];
 
@@ -65,7 +66,7 @@ export const OverviewModal: React.FC<OverviewModalProps> = ({
                   NAVEGAÇÃO POR BLOCOS
                 </div>
                 <h3 className="font-heading text-lg font-semibold">
-                  Índice Completo dos 30 Slides
+                  Índice Completo dos {slides.length} Slides
                 </h3>
               </div>
 

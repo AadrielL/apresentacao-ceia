@@ -164,166 +164,324 @@ export const DECK_SLIDES: DeckSlide[] = [
     footerLeft: '[3] Prompt Engineering Guide',
   },
 
-  // 08 — KARYNE · CONFERENCIAS (LIGHT)
+  // =====================================================================
+  // KARYNE — NOVOS SLIDES CONFERÊNCIAS + GITLAB (Slides 08–23)
+  // =====================================================================
+
+  // 08 — SECAO CONFERENCIAS (DARK)
   {
     id: 8,
-    layout: 'split-highlight',
-    theme: 'light',
-    speakerGroup: 'Karyne',
-    eyebrow: '04 / KARYNE · CONFERÊNCIAS',
-    title: 'Conferências de IA são espaços de avaliação e circulação científica',
-    leftVariant: 'flow-pills',
-    leftFlowPills: ['IDEIA', 'SUBMISSÃO', 'REVISÃO', 'PROGRAMA'],
-    rightHeading: 'O que oferecem?',
-    rightSubtext:
-      'Pesquisadores apresentam contribuições, recebem crítica especializada e acompanham tendências do campo. Também conectam comunidades e dão visibilidade a métodos, resultados e limitações.',
-    rightChecks: [],
-    footerLeft: '[4] CFP oficial NeurIPS 2026 (exemplo de conferência)',
-  },
-
-  // 09 — CALL FOR PAPERS (DARK)
-  {
-    id: 9,
-    layout: 'split-highlight',
+    layout: 'section-divider',
     theme: 'dark',
     speakerGroup: 'Karyne',
-    eyebrow: '04 / CALL FOR PAPERS',
-    title: 'CFP é o convite que define o que a conferência quer receber',
-    leftVariant: 'cfp-stamp',
-    leftEyebrow: 'CALL FOR PAPERS',
-    leftLines: ['O que submeter?', 'Para qual trilha?', 'Até quando?'],
-    rightHeading: 'Normalmente especifica',
-    rightChecks: [
-      'Temas e escopo.',
-      'Tipos de contribuição / trilhas.',
-      'Formato e limite do manuscrito.',
-      'Prazo, sistema e política de autoria.',
-      'Como ocorre a revisão e a decisão.',
+    eyebrow: 'PROJETO SISSA',
+    title: 'Busca por conferências brasileiras e internacionais com temática voltada a IA',
+    titleLines: [
+      'BUSCA POR',
+      'CONFERÊNCIAS',
+      'BRASILEIRAS E',
+      'INTERNACIONAIS COM',
+      'TEMÁTICA VOLTADA A IA',
     ],
-    footerLeft: '[4] CFP oficial NeurIPS 2026',
+    footerLeft: '04 / Karyne · Conferências Científicas',
   },
 
-  // 10 — REGRAS E REVISAO (LIGHT)
+  // 09 — CONFERENCIAS ESTUDO (LIGHT)
+  {
+    id: 9,
+    layout: 'single-card',
+    theme: 'light',
+    speakerGroup: 'Karyne',
+    eyebrow: 'CONFERÊNCIAS · ESTUDO',
+    title: 'BUSCA POR CONFERÊNCIAS BRASILEIRAS E INTERNACIONAIS COM TEMÁTICA VOLTADA A IA',
+    cardText:
+      'Elas deviam aceitar trabalhos relacionados a essa temática, e eu deveria encontrar um evento adequado para a publicação de um artigo sobre a comparação de métodos de similaridade curricular — Jaccard, Dice, Levenshtein e embeddings de cosseno —, trabalho que vinha sendo desenvolvido por outra parte do time de estudantes e pelos coordenadores do projeto SISSA.',
+    footerLeft: '04 / Karyne · Conferências Científicas',
+  },
+
+  // 10 — CADA CONFERENCIA TEM SEUS PROPRIOS TEMAS E REGRAS (LIGHT)
   {
     id: 10,
     layout: 'cards-row',
     theme: 'light',
     speakerGroup: 'Karyne',
-    eyebrow: '04 / REGRAS E REVISÃO',
-    title: 'A submissão precisa obedecer à chamada específica',
-    columns: 5,
-    topAccent: 'teal',
+    eyebrow: 'CONFERÊNCIAS · SUBMISSÃO',
+    title: 'Cada conferência tem seus próprios temas e regras',
+    columns: 2,
     cards: [
-      { eyebrow: '01', title: '', body: 'Escolher trilha' },
-      { eyebrow: '02', title: '', body: 'Preparar artigo no formato' },
-      { eyebrow: '03', title: '', body: 'Submeter antes do prazo' },
-      { eyebrow: '04', title: '', body: 'Revisão por pares' },
-      { eyebrow: '05', title: '', body: 'Decisão e apresentação' },
+      {
+        eyebrow: 'O QUE NÃO BASTAVA',
+        title: '',
+        body: 'Não bastava escrever um artigo sobre a pesquisa e enviá-lo para várias conferências para ver qual aceitaria.',
+      },
+      {
+        eyebrow: 'O QUE ERA NECESSÁRIO',
+        title: '',
+        body: 'Cada evento tem seus próprios temas, áreas e eixos de submissão. Por isso, o artigo precisa se encaixar em uma trilha específica e atender às regras da conferência escolhida, além de ser preparado dentro do prazo.',
+      },
     ],
-    callout: {
-      tone: 'terracotta',
-      text: 'Regras variam por evento e trilha: CFP é a fonte final. Exemplo NeurIPS diferencia trilhas, portais e cronogramas.',
-    },
-    footerLeft: '[4] CFP oficial NeurIPS 2026',
+    footerLeft: '04 / Karyne · Submissão e Trilhas',
   },
 
-  // 11 — COMO AVALIAR UM EVENTO (DARK)
+  // 11 — CFP SIGNIFICA CHAMADA DE TRABALHOS (DARK)
   {
     id: 11,
-    layout: 'cards-row',
+    layout: 'split-highlight',
     theme: 'dark',
     speakerGroup: 'Karyne',
-    eyebrow: '04 / COMO AVALIAR UM EVENTO',
-    title: '“Nota da conferência” não é uma medida universal de qualidade',
-    columns: 4,
-    cards: [
-      {
-        eyebrow: 'ESCOPO',
-        title: 'Combina com o trabalho?',
-        body: 'Leia o CFP e os temas aceitos.',
-      },
-      {
-        eyebrow: 'PROCESSO',
-        title: 'Há revisão transparente?',
-        body: 'Confira comitê, critérios e política.',
-      },
-      {
-        eyebrow: 'REGISTRO',
-        title: 'Onde os trabalhos ficam?',
-        body: 'Verifique proceedings e indexação relevantes.',
-      },
-      {
-        eyebrow: 'REPUTAÇÃO',
-        title: 'Qual é o contexto da área?',
-        body: 'Rankings e métricas variam; não use um número isolado.',
-      },
-    ],
-    footerLeft: 'Síntese didática; verificar cada evento e área',
+    eyebrow: 'CONFERÊNCIAS · CFP',
+    title: 'CFP significa chamada de trabalhos',
+    leftVariant: 'cfp-big',
+    leftHeading: 'CFP',
+    leftLines: ['*Call for Papers*'],
+    rightHeading: '',
+    rightSubtext:
+      'Essas regras estão descritas no CFP, sigla de Call for Papers, que significa chamada de trabalhos.',
+    rightChecks: [],
+    footerLeft: '04 / Karyne · Call for Papers',
   },
 
-  // 12 — FUNDAMENTOS DO GITLAB (LIGHT)
+  // 12 — O CFP DEFINE E REVISAO AS CEGAS (LIGHT)
   {
     id: 12,
+    layout: 'split-cards-bullets',
+    theme: 'light',
+    speakerGroup: 'Karyne',
+    eyebrow: 'CONFERÊNCIAS · CFP',
+    title: 'O CFP define o que a conferência espera receber e pode informar',
+    leftBullets: [
+      'os temas aceitos,',
+      'os prazos para envio do resumo e do artigo completo,',
+      'o número de páginas,',
+      'o idioma,',
+      'a formatação e as regras de avaliação.',
+    ],
+    rightEyebrow: 'REVISÃO ÀS CEGAS',
+    rightBody:
+      'Alguns eventos também adotam a revisão às cegas, em que os avaliadores não sabem quem escreveu o artigo. Para isso, os autores precisam seguir as regras de anonimização indicadas na chamada, ajudando a reduzir possíveis parcialidades durante a avaliação.',
+    footerLeft: '04 / Karyne · Revisão por Pares e Anonimização',
+  },
+
+  // 13 — QUALIS-CAPES (LIGHT)
+  {
+    id: 13,
+    layout: 'single-card',
+    theme: 'light',
+    speakerGroup: 'Karyne',
+    eyebrow: 'CONFERÊNCIAS · QUALIS-CAPES',
+    title: 'QUALIS-CAPES',
+    cardText:
+      'Outro fator considerado foi o Qualis, classificação da CAPES relacionada à produção científica. O Qualis foi originalmente criado para avaliar a produção dos programas de pós-graduação, mas hoje é considerado em contextos acadêmicos mais amplos.',
+    footerLeft: '04 / Karyne · Classificação CAPES',
+  },
+
+  // 14 — A CLASSIFICACAO TAMBEM ENTROU NA ESCOLHA (LIGHT)
+  {
+    id: 14,
+    layout: 'single-card',
+    theme: 'light',
+    speakerGroup: 'Karyne',
+    eyebrow: 'CONFERÊNCIAS · QUALIS-CAPES',
+    title: 'A classificação também entrou na escolha do evento',
+    subtitle: 'Durante a busca, verifiquei essa classificação porque ela também podia influenciar a escolha do evento.',
+    showDash: true,
+    cardText:
+      'Publicar em uma conferência bem reconhecida pode contribuir para a visibilidade e a qualidade percebida do trabalho, além de ter impacto na trajetória dos pesquisadores e das instituições envolvidas. É importante, porém, conferir exatamente qual publicação está sendo classificada e em qual área.',
+    footerLeft: '04 / Karyne · Critérios de Qualidade Científica',
+  },
+
+  // 15 — O QUE PODEMOS EXTRAIR DE TUDO ISSO? (DARK)
+  {
+    id: 15,
+    layout: 'section-divider',
+    theme: 'dark',
+    speakerGroup: 'Karyne',
+    eyebrow: 'CONFERÊNCIAS',
+    title: 'O que podemos extrair de tudo isso?',
+    titleLines: ['O QUE PODEMOS', 'EXTRAIR DE TUDO ISSO?'],
+    footerLeft: '04 / Karyne · Síntese de Submissão',
+  },
+
+  // 16 — ESTUDANTES DE GRADUACAO PODEM SUBMETER (LIGHT)
+  {
+    id: 16,
     layout: 'cards-row',
     theme: 'light',
     speakerGroup: 'Karyne',
-    eyebrow: '05 / FUNDAMENTOS DO GITLAB',
-    title: 'Git guarda a história; GitLab hospeda o projeto e facilita a colaboração',
-    columns: 5,
+    eyebrow: 'CONFERÊNCIAS · ESTUDANTES',
+    title: 'Estudantes de graduação podem submeter trabalhos',
+    subtitle: 'desde que atendam aos requisitos do CFP.',
+    columns: 2,
     cards: [
-      { eyebrow: 'REPOSITÓRIO', title: '', body: 'arquivos + histórico' },
-      { eyebrow: 'BRANCH', title: '', body: 'linha de trabalho isolada' },
-      { eyebrow: 'COMMIT', title: '', body: 'registro nomeado de mudanças' },
-      { eyebrow: 'PUSH', title: '', body: 'envia commits ao remoto' },
-      { eyebrow: 'MERGE REQUEST', title: '', body: 'revisão e integração' },
+      {
+        eyebrow: 'A AVALIAÇÃO CONSIDERA',
+        title: '',
+        body: 'os critérios definidos para a trilha, como a relevância do trabalho, o método utilizado e a contribuição da pesquisa.',
+      },
+      {
+        eyebrow: '',
+        title: '',
+        body: '',
+        bigStatement: {
+          darkText: 'Não é fácil,',
+          accentText: 'mas é possível.',
+        },
+      },
     ],
-    callout: {
-      tone: 'teal',
-      text: 'Analogia: rascunho → versão salva → envio → revisão em equipe.',
-    },
-    footerLeft: '[5] Documentação GitLab',
+    footerLeft: '04 / Karyne · Iniciação Científica na Graduação',
   },
 
-  // 13 — FLUXO DE TRABALHO GIT (DARK)
+  // 17 — OUTRAS MODALIDADES ALEM DAS TRILHAS REGULARES (LIGHT)
   {
-    id: 13,
+    id: 17,
+    layout: 'single-card',
+    theme: 'light',
+    speakerGroup: 'Karyne',
+    eyebrow: 'CONFERÊNCIAS · MODALIDADES',
+    title: 'Há outras modalidades além das trilhas regulares',
+    cardText:
+      'Além das trilhas regulares, algumas conferências oferecem modalidades como consórcios de estudantes, pôsteres, resumos e workshops, que podem ser oportunidades para apresentar pesquisas em andamento.',
+    callout: {
+      tone: 'teal',
+      text: 'A elegibilidade, o formato e a disponibilidade de mentoria ou auxílio financeiro dependem das regras de cada edição.',
+    },
+    footerLeft: '04 / Karyne · Modalidades Acadêmicas',
+  },
+
+  // 18 — ENIAC E BRACIS (LIGHT)
+  {
+    id: 18,
+    layout: 'cards-row',
+    theme: 'light',
+    speakerGroup: 'Karyne',
+    eyebrow: 'CONFERÊNCIAS · EXEMPLOS',
+    title: 'ENIAC e BRACIS',
+    columns: 2,
+    cards: [
+      {
+        eyebrow: 'ENIAC',
+        title: '',
+        body: 'ENIAC (Encontro Nacional de Inteligência Artificial e Computacional). É o principal fórum brasileiro voltado para estudantes de graduação e pós-graduação apresentarem pesquisas em andamento ou primeiros artigos, aceitando textos em português ou inglês. [1, 2]',
+      },
+      {
+        eyebrow: 'BRACIS',
+        title: '',
+        body: 'BRACIS (Brazilian Conference on Intelligent Systems). Principal conferência brasileira de IA (com anais publicados na Springer), aceita artigos completos de estudantes na trilha principal, geralmente em coautoria com orientadores. [1, 2]',
+      },
+    ],
+    footerLeft: '04 / Karyne · Eventos Brasileiros de IA',
+  },
+
+  // 19 — CTDIAC, STIL E KDMILE (LIGHT)
+  {
+    id: 19,
+    layout: 'cards-row',
+    theme: 'light',
+    speakerGroup: 'Karyne',
+    eyebrow: 'CONFERÊNCIAS · EXEMPLOS',
+    title: 'CTDIAC, STIL e KDMILE',
+    columns: 2,
+    cards: [
+      {
+        eyebrow: 'CTDIAC',
+        title: '',
+        body: 'CTDIAC (Concurso de Teses e Dissertações em IA e Computacional). Evento co-alocado ao BRACIS dedicado exclusivamente a premiar e divulgar trabalhos de mestrado e doutorado concluídos recentemente. [1]',
+      },
+      {
+        eyebrow: 'STIL E KDMILE',
+        title: '',
+        body: 'STIL e KDMILE. Simpósios brasileiros focados em Processamento de Linguagem Natural e Mineração de Dados que costumam contar com trilhas de iniciação científica ou artigos curtos (short papers). [1, 2]',
+      },
+    ],
+    footerLeft: '04 / Karyne · PLN e Mineração de Dados',
+  },
+
+  // 20 — O QUE LEVAMOS DESSE ESTUDO? (LIGHT)
+  {
+    id: 20,
+    layout: 'single-card',
+    theme: 'light',
+    speakerGroup: 'Karyne',
+    eyebrow: 'CONFERÊNCIAS · APRENDIZADO',
+    title: 'O que levamos desse estudo?',
+    cardText:
+      'Existem eventos com diferentes níveis de exigência e formatos de submissão. O mais importante que levo desse estudo é que nós, como estudantes, podemos começar a construir contribuições acadêmicas durante a graduação — por meio de pesquisas em andamento, resumos, pôsteres ou artigos. Publicar não depende apenas de desenvolver uma pesquisa: é preciso encontrar o público, a trilha, o prazo e o formato adequados para comunicá-la.',
+    footerLeft: '04 / Karyne · Conclusão do Levantamento',
+  },
+
+  // 21 — O GITLAB HOSPEDA REPOSITORIOS GIT (LIGHT)
+  {
+    id: 21,
+    layout: 'cards-row',
+    theme: 'light',
+    speakerGroup: 'Karyne',
+    eyebrow: 'FUNDAMENTOS DO GITLAB',
+    title: 'O GitLab hospeda repositórios Git e organiza o trabalho em equipe',
+    columns: 2,
+    cards: [
+      {
+        eyebrow: 'PLATAFORMA WEB',
+        title: '',
+        body: 'O GitLab é uma plataforma web para hospedar repositórios Git e organizar o desenvolvimento de software em equipe.',
+      },
+      {
+        eyebrow: 'ALÉM DE GUARDAR O CÓDIGO',
+        title: '',
+        body: 'reúne recursos como controle de versões, pedidos de mesclagem (merge requests), acompanhamento de tarefas (issues) e automação de testes e entregas (CI/CD).',
+      },
+    ],
+    footerLeft: '05 / Karyne · Fundamentos do GitLab',
+  },
+
+  // 22 — GITLAB E GITHUB TEM FUNCOES PARECIDAS (LIGHT)
+  {
+    id: 22,
+    layout: 'single-card',
+    theme: 'light',
+    speakerGroup: 'Karyne',
+    eyebrow: 'FUNDAMENTOS DO GITLAB',
+    title: 'GitLab e GitHub têm funções parecidas',
+    cardText:
+      'O GitHub é uma plataforma da mesma categoria, e as duas têm funções muito parecidas. As diferenças estão sobretudo na proposta, na organização e nos recursos de cada uma: o GitLab costuma ser apresentado como uma plataforma integrada para o ciclo de desenvolvimento, e pode ser instalado em servidor próprio, como ocorre em muitas instituições. O GitHub é muito conhecido pela comunidade de código aberto. Em ambos, o Git é a tecnologia de versionamento por trás; a plataforma é o espaço onde os repositórios ficam hospedados e compartilhados.',
+    footerLeft: '05 / Karyne · Comparativo GitLab e GitHub',
+  },
+
+  // 23 — CONCEITOS BASICOS VISTOS NAS AULAS E NO PROJETO (DARK)
+  {
+    id: 23,
     layout: 'cards-row',
     theme: 'dark',
     speakerGroup: 'Karyne',
-    eyebrow: '05 / FLUXO DE TRABALHO',
-    title: 'O ciclo Git torna mudanças pequenas e rastreáveis',
-    columns: 4,
+    eyebrow: 'FUNDAMENTOS DO GITLAB',
+    title: 'Conceitos básicos vistos nas aulas e no projeto',
+    columns: 2,
     cards: [
-      { eyebrow: 'git status', title: '', body: 'ver o que mudou', codeTitle: true },
       {
-        eyebrow: 'git add caminho/do/arquivo',
+        eyebrow: 'REVISÃO DA BASE',
         title: '',
-        body: 'selecionar só o que entra',
-        codeTitle: true,
+        body: 'Sobre os fundamentos que estudamos no início dos estudos no Projeto Sissa, todos já vimos, nas aulas práticas e no projeto integrador, conceitos como repositório, branch, merge, pull, push e commit.',
       },
       {
-        eyebrow: 'git commit -m "mensagem"',
+        eyebrow: '',
         title: '',
-        body: 'registrar uma unidade de trabalho',
-        codeTitle: true,
-      },
-      {
-        eyebrow: 'git push origin minha-branch',
-        title: '',
-        body: 'publicar no remoto',
-        codeTitle: true,
+        body: '',
+        stackedTerms: ['repositório', 'branch', 'merge', 'pull · push', 'commit'],
       },
     ],
     callout: {
-      tone: 'coral',
-      text: 'Não adicionar segredos (.env) ou dados CSV ao repositório. Conferir o status antes do commit.',
+      tone: 'mint',
+      text: 'No estágio em que estávamos quando esse estudo foi realizado, foi muito importante retomar esses conceitos, pois eles precisam se tornar intuitivos para que pudéssemos desenvolver agentes em equipe e compreender exatamente o que estávamos fazendo.',
     },
-    footerLeft: '[5] GitLab Docs; [9] regras comuns do projeto',
+    footerLeft: '05 / Karyne · Vocabulário Git da Equipe',
   },
 
-  // 14 — ADRIEL · BANCO DE DADOS (LIGHT)
+  // =====================================================================
+  // ADRIEL — PARTE MELHORADA POSTGRESQL + DOCKER (Slides 24–29)
+  // =====================================================================
+
+  // 24 — POSTGRESQL RELACIONAL (LIGHT)
   {
-    id: 14,
+    id: 24,
     layout: 'split-highlight',
     theme: 'light',
     speakerGroup: 'Adriel',
@@ -342,43 +500,203 @@ export const DECK_SLIDES: DeckSlide[] = [
     footerLeft: '[6] PostgreSQL — About',
   },
 
-  // 15 — DOCKER CONTAINERS (DARK)
+  // 25 — IMAGEM VS CONTEINER & DOCKERFILE (DARK)
   {
-    id: 15,
-    layout: 'editorial-text',
+    id: 25,
+    layout: 'two-column-bars',
     theme: 'dark',
     speakerGroup: 'Adriel',
-    eyebrow: '06 / CONTAINERS',
-    title: 'Docker: o que é, por que e onde é usado',
-    paragraphs: [
-      'Docker empacota uma aplicação e suas dependências em contêineres, ajudando-a a funcionar de maneira consistente em diferentes ambientes.',
-      'É útil para simplificar instalações, separar serviços e facilitar desenvolvimento, testes e implantação. Não elimina todas as diferenças entre ambientes, mas reduz problemas causados por configurações incompatíveis.',
-      'Em uma loja virtual, Docker pode executar a aplicação e o banco de dados em contêineres separados, definidos em conjunto pelo Docker Compose.',
-      'Assim, a equipe pode iniciar um ambiente de desenvolvimento padronizado sem instalar e configurar cada serviço manualmente. Para manter os dados, é preciso usar armazenamento persistente, como volumes.',
+    eyebrow: '06 / ADRIEL · IMAGEM VS. CONTÊINER',
+    title: 'Imagem é a receita imutável; contêiner é a instância em execução',
+    columns: [
+      {
+        barTone: 'mint',
+        eyebrow: 'MOLDE SOMENTE LEITURA',
+        heading: 'Imagem Docker & Dockerfile',
+        paragraphs: [
+          'Modelo estático e imutável contendo runtime, código e bibliotecas. Como a planta de uma casa ou a receita de um bolo, não muda durante a execução.',
+        ],
+        bullets: [
+          {
+            label: 'Dockerfile declarativo (loader/)',
+            text: 'FROM python:3.12-slim → WORKDIR /app → COPY → RUN pip install → CMD ["python", "load.py"].',
+          },
+        ],
+      },
+      {
+        barTone: 'periwinkle',
+        eyebrow: 'INSTÂNCIA ISOLADA E EFÊMERA',
+        heading: 'Contêiner Docker em execução',
+        paragraphs: [
+          'Instância viva criada a partir de uma imagem. É a casa construída: pode ser iniciada, parada, reiniciada e destruída em segundos.',
+        ],
+        bullets: [
+          {
+            label: 'Estado efêmero por padrão',
+            text: 'Qualquer arquivo gravado dentro do contêiner desaparece se ele for destruído.',
+          },
+          {
+            label: 'Comunicação automática via Compose',
+            text: 'Os contêineres conversam em rede interna pelo nome do serviço (ex.: loader acessa db:5432).',
+          },
+        ],
+      },
     ],
-    footerLeft: '[7] Docker Compose',
+    footerLeft: 'Adriel Morais · Guia Técnico de Docker e Persistência',
   },
 
-  // 16 — POSTGRESQL EDITORIAL (DARK)
+  // 26 — COM DOCKER VS SEM DOCKER (LIGHT)
   {
-    id: 16,
-    layout: 'editorial-text',
+    id: 26,
+    layout: 'cards-row',
+    theme: 'light',
+    speakerGroup: 'Adriel',
+    eyebrow: '06 / ADRIEL · COMPARATIVO PRÁTICO',
+    title: 'Vantagem de executar com Docker em relação à instalação nativa',
+    columns: 2,
+    cards: [
+      {
+        eyebrow: 'SEM DOCKER · AMBIENTE NATIVO',
+        title: 'Menor uso inicial de RAM, alto atrito entre máquinas',
+        body: 'Cada integrante precisa instalar manualmente a versão certa de Python, PostgreSQL, drivers e variáveis de ambiente no seu sistema operacional.',
+        subnote: 'Gera incompatibilidades clássicas entre Windows, macOS e Linux (“na minha máquina funciona”).',
+      },
+      {
+        eyebrow: 'COM DOCKER · AMBIENTE CONTEINERIZADO',
+        title: 'Isolamento total e reprodutibilidade garantida',
+        body: 'Python, dependências e PostgreSQL sobem isolados e idênticos em qualquer computador com um único docker compose up.',
+        subnote: 'Mantém a esteira da equipe limpa, sem poluir o sistema operacional hospedeiro.',
+      },
+    ],
+    callout: {
+      tone: 'teal',
+      text: 'No desenvolvimento em equipe (OULAD e SISSA), a reprodutibilidade com Docker elimina horas perdidas configurando bancos locais.',
+    },
+    footerLeft: 'Adriel Morais · Padronização de Ambiente com Docker',
+  },
+
+  // 27 — DOCKER DESKTOP VS WSL 2 UBUNTU (DARK)
+  {
+    id: 27,
+    layout: 'cards-row',
     theme: 'dark',
     speakerGroup: 'Adriel',
-    eyebrow: '06 / POSTGRESQL',
-    title: 'PostgreSQL: o que é, por que e onde é usado',
-    paragraphs: [
-      'PostgreSQL é um sistema de banco de dados relacional usado para armazenar, organizar e consultar informações em tabelas relacionadas.',
-      'Uma loja virtual pode usá-lo para guardar clientes, produtos, estoque e pedidos. A aplicação consulta e atualiza esses dados conforme as pessoas usam o sistema.',
-      'Docker cuida de empacotar e executar os serviços; PostgreSQL cuida de armazenar e organizar os dados. São tecnologias com funções diferentes, mas podem ser usadas juntas.',
-      'Por exemplo, uma loja virtual pode executar a aplicação e o PostgreSQL em contêineres separados. O banco precisa de armazenamento persistente e de cuidados com segurança e backup, especialmente em produção.',
+    eyebrow: '06 / ADRIEL · FORMAS DE EXECUÇÃO',
+    title: 'Como executar no dia a dia: Docker Desktop vs. WSL 2 (Ubuntu)',
+    columns: 2,
+    cards: [
+      {
+        commandLabel: 'MÉTODO A · DOCKER DESKTOP (WINDOWS / MACOS)',
+        eyebrow: 'docker compose up --build',
+        title: 'Interface gráfica e gerenciamento automático',
+        body: 'Ideal para máquinas padrão com virtualização habilitada. Gerencia containers, logs e volumes visualmente; no Windows também utiliza WSL 2 por baixo, com maior consumo de RAM.',
+        codeTitle: true,
+      },
+      {
+        commandLabel: 'MÉTODO B · WSL 2 NATIVO (UBUNTU / LINUX)',
+        eyebrow: 'sudo service docker start && sudo docker compose up --build',
+        title: 'Leve, direto no daemon Linux sem Docker Desktop',
+        body: 'Excelente alternativa quando o Docker Desktop não pode ser instalado ou em máquinas com pouca memória: acessa os arquivos via /mnt/c/... e executa o motor Docker nativo no Ubuntu.',
+        codeTitle: true,
+      },
     ],
-    footerLeft: '[6] PostgreSQL; [7] Docker Compose',
+    callout: {
+      tone: 'mint',
+      text: 'Clique em qualquer comando acima para copiar. Ambos executam exatamente o mesmo docker-compose.yml do pipeline.',
+    },
+    footerLeft: 'Adriel Morais · Guia de Execução Docker Desktop vs. WSL 2',
   },
 
-  // 17 — CONTEXTO MEC / SISSA (DARK)
+  // 28 — LOCALMENTE VS SERVIDOR REMOTO (LIGHT)
   {
-    id: 17,
+    id: 28,
+    layout: 'two-column-bars',
+    theme: 'light',
+    speakerGroup: 'Adriel',
+    eyebrow: '06 / ADRIEL · LOCAL VS. SERVIDOR REMOTO',
+    title: 'Rodar localmente e em servidor remoto: mesma lógica, operação diferente',
+    columns: [
+      {
+        barTone: 'teal',
+        eyebrow: 'O QUE FUNCIONA DE FORMA PARECIDA',
+        heading: 'Mesma imagem e mesma orquestração',
+        paragraphs: [
+          'A lógica arquitetural não muda entre o computador pessoal e a nuvem:',
+        ],
+        bullets: [
+          {
+            label: 'Mesmo Dockerfile e Compose',
+            text: 'Os mesmos serviços (downloader, loader, db) sobem de forma idêntica.',
+          },
+          {
+            label: 'Rede interna e persistência',
+            text: 'Os containers continuam conversando pelo nome de serviço e gravando em volume nomeado.',
+          },
+        ],
+      },
+      {
+        barTone: 'terracotta',
+        eyebrow: 'O QUE MUDA NO SERVIDOR REMOTO',
+        heading: 'Kernel nativo, rede pública e segurança',
+        bullets: [
+          {
+            label: 'Sem WSL ou Desktop',
+            text: 'Em servidor Linux na nuvem, o Docker Engine roda diretamente sobre o kernel Linux nativo.',
+          },
+          {
+            label: 'Rede, firewall e HTTPS',
+            text: 'Troca-se localhost por domínio, proxy reverso (Nginx), SSL/TLS e firewall (UFW) fechando a porta 5432 do banco.',
+          },
+          {
+            label: 'Disponibilidade contínua e backup',
+            text: 'Execução permanente em segundo plano, segredos fora do Git e rotina automatizada de backup.',
+          },
+        ],
+      },
+    ],
+    footerLeft: 'Adriel Morais · Portabilidade Local-Nuvem em Produção',
+  },
+
+  // 29 — ESTEIRA OULAD + PERSISTENCIA + IDEMPOTENCIA (DARK)
+  {
+    id: 29,
+    layout: 'cards-row',
+    theme: 'dark',
+    speakerGroup: 'Adriel',
+    eyebrow: '06 / ADRIEL · ESTEIRA DE DADOS E PERSISTÊNCIA',
+    title: 'Esteira OULAD no Docker: do dataset na web à persistência no PostgreSQL',
+    columns: 3,
+    cards: [
+      {
+        eyebrow: '01 · ORQUESTRAÇÃO (DEPENDS_ON)',
+        title: 'Esteira automatizada e condicional',
+        body: 'Para popular um banco com dataset externo, o downloader baixa e extrai os CSVs e o loader só executa quando o download conclui (service_completed_successfully) e o banco está pronto (service_healthy via pg_isready).',
+      },
+      {
+        eyebrow: '02 · PERSISTÊNCIA E PROTEÇÃO',
+        title: 'Volume Nomeado vs. Bind Mount',
+        body: 'Contêineres sozinhos perdem dados ao reiniciar. O volume nomeado (pgdata:/var/lib/postgresql/data) garante que o banco sobreviva após docker compose down/up, enquanto ./data:/data:ro impede corromper os CSVs originais.',
+      },
+      {
+        eyebrow: '03 · IDEMPOTÊNCIA E AUDITORIA',
+        title: 'Staging + Upsert em 32.593 linhas',
+        body: 'DatabaseManager (retry loop) e StudentRepository injetam em student_info_staging e consolidam com ON CONFLICT DO UPDATE (zero duplicatas). Validado em 4 queries SQL (37,93% Pass, 31,16% Withdrawn, 21,64% Fail e 3.914 retentativas).',
+      },
+    ],
+    callout: {
+      tone: 'mint',
+      text: 'Resumo da esteira: downloader extrai o dataset → volume pgdata persiste o PostgreSQL → loader aplica Staging + Upsert idempotente garantindo consistência total.',
+    },
+    footerLeft: 'Adriel Morais · Relatório Técnico Pipeline OULAD (32.593 registros)',
+  },
+
+  // =====================================================================
+  // RAYSSA — CONTEXTO, OULAD, AGENTES E OS 5 AGENTES (Slides 30–35)
+  // =====================================================================
+
+  // 30 — CONTEXTO MEC / SISSA (DARK)
+  {
+    id: 30,
     layout: 'two-column-bars',
     theme: 'dark',
     speakerGroup: 'Rayssa',
@@ -406,9 +724,9 @@ export const DECK_SLIDES: DeckSlide[] = [
     footerLeft: '[1] MEC / SISSA',
   },
 
-  // 18 — OULAD QR SPLIT (LIGHT)
+  // 31 — OULAD QR SPLIT (LIGHT)
   {
-    id: 18,
+    id: 31,
     layout: 'qr-split',
     theme: 'light',
     speakerGroup: 'Rayssa',
@@ -430,9 +748,9 @@ export const DECK_SLIDES: DeckSlide[] = [
     footerLeft: '[2] The Open University — OULAD',
   },
 
-  // 19 — FUNDAMENTOS DE AGENTES (DARK)
+  // 32 — FUNDAMENTOS DE AGENTES (DARK)
   {
-    id: 19,
+    id: 32,
     layout: 'agent-formula',
     theme: 'dark',
     speakerGroup: 'Rayssa',
@@ -450,9 +768,9 @@ export const DECK_SLIDES: DeckSlide[] = [
     footerLeft: 'Conceito didático; [8] ReAct',
   },
 
-  // 20 — REACT CIRCLES (LIGHT)
+  // 33 — REACT CIRCLES (LIGHT)
   {
-    id: 20,
+    id: 33,
     layout: 'react-circles',
     theme: 'light',
     speakerGroup: 'Rayssa',
@@ -466,9 +784,9 @@ export const DECK_SLIDES: DeckSlide[] = [
     footerLeft: '[8] Yao et al. — ReAct',
   },
 
-  // 21 — ARQUITETURA DA EQUIPE (DARK)
+  // 34 — ARQUITETURA DA EQUIPE (DARK)
   {
-    id: 21,
+    id: 34,
     layout: 'orbital-domains',
     theme: 'dark',
     speakerGroup: 'Rayssa',
@@ -484,20 +802,20 @@ export const DECK_SLIDES: DeckSlide[] = [
     footerLeft: '[9] README geral da equipe e READMEs individuais',
   },
 
-  // 22 — CINCO AGENTES DA EQUIPE (LIGHT)
+  // 35 — CINCO AGENTES DA EQUIPE (LIGHT — ordem da pág. 32 do PDF)
   {
-    id: 22,
+    id: 35,
     layout: 'cards-row',
     theme: 'light',
     speakerGroup: 'Rayssa',
     eyebrow: '07 / CINCO AGENTES DA EQUIPE',
-    title: 'Os cinco agentes desenvolvidos pela equipe por domínio',
+    title: 'Quatro agentes estão descritos nos materiais; o quinto detalha a demo final',
     columns: 5,
     cards: [
       {
-        eyebrow: 'KARYNE',
-        title: 'Engajamento no Ambiente Virtual',
-        body: 'Cliques, semanas sem acesso, tipos de recurso.',
+        eyebrow: 'ARTHUR',
+        title: 'Agente de Avaliação do Aluno',
+        body: 'Notas, atrasos e pendências.',
       },
       {
         eyebrow: 'ADRIEL',
@@ -510,14 +828,14 @@ export const DECK_SLIDES: DeckSlide[] = [
         body: 'Resumo de turma, entregas e alunos sem entrega.',
       },
       {
+        eyebrow: 'KARYNE',
+        title: 'Engajamento no Ambiente Virtual',
+        body: 'Cliques, semanas sem acesso, tipos de recurso.',
+      },
+      {
         eyebrow: 'KENNETH',
         title: 'Calendário acadêmico',
         body: 'Avaliações, próxima avaliação e resumo de módulo.',
-      },
-      {
-        eyebrow: 'ARTHUR',
-        title: 'Agente de Avaliação do Aluno',
-        body: 'Notas, atrasos e pendências.',
         dashed: true,
       },
     ],
@@ -525,13 +843,336 @@ export const DECK_SLIDES: DeckSlide[] = [
   },
 
   // =====================================================================
-  // PART B — KENNETH'S AGENT SECTION (Slides 23–30 from Kenneth's PPTX)
-  // Styled identically in colleague's dark/light editorial system
+  // KARYNE AGENTE — NOVOS 13 SLIDES DE ENGAJAMENTO AVA (Slides 36–48)
   // =====================================================================
 
-  // 23 — KENNETH · ESCOPO E DADOS OULAD (DARK)
+  // 36 — CAPA DO AGENTE KARYNE (DARK)
   {
-    id: 23,
+    id: 36,
+    layout: 'statement-mark',
+    theme: 'dark',
+    speakerGroup: 'KaryneAgente',
+    eyebrow: 'AGENTE DE ENGAJAMENTO NO AMBIENTE VIRTUAL',
+    title: 'Objetivo do agente de engajamento',
+    statement:
+      'O objetivo do agente é responder perguntas sobre como um estudante utiliza o ambiente virtual de aprendizagem.',
+    mark: '?',
+    authorTag: 'KARYNE',
+    footerLeft: 'Karyne · Agente de Engajamento no Ambiente Virtual',
+  },
+
+  // 37 — EXEMPLOS DE PERGUNTAS E BASE OULAD (LIGHT)
+  {
+    id: 37,
+    layout: 'cards-row',
+    theme: 'light',
+    speakerGroup: 'KaryneAgente',
+    eyebrow: 'AGENTE DE ENGAJAMENTO · ESCOPO',
+    title: 'Perguntas de uso e base educacional',
+    columns: 2,
+    cards: [
+      {
+        eyebrow: 'EXEMPLOS',
+        title: '',
+        body: 'Por exemplo: quantos cliques ele teve por semana, em quais semanas ficou sem acessar o ambiente ou quais tipos de recurso utilizou até determinada semana.',
+      },
+      {
+        eyebrow: 'BASE DE DADOS',
+        title: '',
+        body: 'Para responder, o agente utiliza o OULAD, um conjunto de dados sobre estudantes e suas interações com o ambiente virtual da Open University.',
+      },
+    ],
+    footerLeft: 'Karyne · Consultas de Engajamento no AVA',
+  },
+
+  // 38 — TABELAS UTILIZADAS (LIGHT)
+  {
+    id: 38,
+    layout: 'cards-row',
+    theme: 'light',
+    speakerGroup: 'KaryneAgente',
+    eyebrow: 'AGENTE DE ENGAJAMENTO · OULAD',
+    title: 'Tabelas utilizadas',
+    columns: 2,
+    cards: [
+      {
+        eyebrow: '',
+        title: '',
+        body: '',
+        groupedItems: [
+          {
+            eyebrow: 'STUDENTVLE.CSV',
+            body: 'com os registros de acesso e cliques;',
+          },
+          {
+            eyebrow: 'VLE.CSV',
+            body: 'que relaciona as atividades aos tipos de recurso;',
+          },
+        ],
+      },
+      {
+        eyebrow: '',
+        title: '',
+        body: '',
+        groupedItems: [
+          {
+            eyebrow: 'STUDENTREGISTRATION.CSV',
+            body: 'com informações sobre as matrículas e cancelamentos;',
+          },
+          {
+            eyebrow: 'COURSES.CSV',
+            body: 'com a duração dos módulos.',
+          },
+        ],
+      },
+    ],
+    footerLeft: 'Karyne · Fontes OULAD do Agente de Engajamento',
+  },
+
+  // 39 — ESTRUTURA SIMPLIFICADA DO PROJETO (LIGHT)
+  {
+    id: 39,
+    layout: 'code-tree',
+    theme: 'light',
+    speakerGroup: 'KaryneAgente',
+    eyebrow: 'AGENTE DE ENGAJAMENTO · ESTRUTURA',
+    title: 'A estrutura simplificada do projeto é:',
+    blocks: [
+      {
+        heading: 'agentes-equipe/karyne/',
+        lines: [
+          '├── main.py',
+          '├── agent.py',
+          '├── tools.py',
+          '├── requirements.txt',
+          '├── .env.example',
+          '└── imagens/',
+        ],
+      },
+      {
+        heading: 'pipeline-docker/data/',
+        lines: [
+          '├── studentVle.csv',
+          '├── vle.csv',
+          '├── studentRegistration.csv',
+          '└── courses.csv',
+        ],
+      },
+    ],
+    footerLeft: 'Karyne · Organização de Arquivos e Dados',
+  },
+
+  // 40 — CADA ARQUIVO TEM UMA RESPONSABILIDADE (LIGHT)
+  {
+    id: 40,
+    layout: 'cards-row',
+    theme: 'light',
+    speakerGroup: 'KaryneAgente',
+    eyebrow: 'AGENTE DE ENGAJAMENTO · ARQUIVOS',
+    title: 'Cada arquivo tem uma responsabilidade',
+    columns: 2,
+    cards: [
+      {
+        eyebrow: 'NÚCLEO EXECUTÁVEL',
+        title: '',
+        body: '',
+        paragraphs: [
+          'O main.py é a parte que permite conversar com o agente pelo terminal e também executar os testes das ferramentas.',
+          'O agent.py controla a conversa com o modelo de linguagem.',
+          'Já o tools.py carrega os dados e contém as funções que fazem os cálculos.',
+        ],
+      },
+      {
+        eyebrow: 'CONFIGURAÇÃO E AMBIENTE',
+        title: '',
+        body: '',
+        paragraphs: [
+          'O requirements.txt lista as bibliotecas usadas, e o .env.example serve de modelo para configurar o provedor sem incluir uma chave secreta.',
+        ],
+      },
+    ],
+    footerLeft: 'Karyne · Separação de Responsabilidades',
+  },
+
+  // 41 — TOOLS.PY PREPARA OS DADOS E CONFERE A MATRICULA (LIGHT)
+  {
+    id: 41,
+    layout: 'cards-row',
+    theme: 'light',
+    speakerGroup: 'KaryneAgente',
+    eyebrow: 'AGENTE DE ENGAJAMENTO · CARREGAMENTO',
+    title: 'tools.py prepara os dados e confere a matrícula',
+    columns: 2,
+    cards: [
+      {
+        eyebrow: 'CARREGAR_TABELA()',
+        title: '',
+        body: 'Em tools.py, a função carregar_tabela() lê os arquivos CSV e seleciona apenas as colunas necessárias. Como studentVle.csv é muito grande, ele é lido em blocos de 100 mil linhas e filtrado pelo módulo. Um cache ajuda a reaproveitar tabelas já carregadas.',
+        codeTitle: true,
+      },
+      {
+        eyebrow: 'CONFERE_REGISTRO()',
+        title: '',
+        body: 'A função confere_registro() verifica a matrícula usando a combinação do identificador do estudante, do módulo e da apresentação, e identifica situações como matrícula não encontrada ou cancelamento.',
+        codeTitle: true,
+      },
+    ],
+    footerLeft: 'Karyne · Otimização em Chunks e Cache',
+  },
+
+  // 42 — TRES FERRAMENTAS CALCULAM A ATIVIDADE (LIGHT)
+  {
+    id: 42,
+    layout: 'grid-2x2',
+    theme: 'light',
+    speakerGroup: 'KaryneAgente',
+    eyebrow: 'AGENTE DE ENGAJAMENTO · FERRAMENTAS',
+    title: 'Três ferramentas calculam a atividade',
+    cards: [
+      {
+        eyebrow: 'CLIQUES_POR_SEMANA()',
+        title: '',
+        body: 'soma os cliques por semana;',
+      },
+      {
+        eyebrow: 'SEMANAS_SEM_ACESSO()',
+        title: '',
+        body: 'encontra as semanas sem cliques e a maior sequência consecutiva;',
+      },
+      {
+        eyebrow: 'TIPOS_DE_RECURSO()',
+        title: '',
+        body: 'relaciona os acessos com os tipos de atividade e soma os cliques de cada tipo.',
+      },
+    ],
+    summaryLines: ['cliques_por_semana()', 'semanas_sem_acesso()', 'tipos_de_recurso()'],
+    footerLeft: 'Karyne · Funções de Análise no VLE',
+  },
+
+  // 43 — NO AGENT.PY FICA O PROMPT DE SISTEMA (LIGHT)
+  {
+    id: 43,
+    layout: 'single-card',
+    theme: 'light',
+    speakerGroup: 'KaryneAgente',
+    eyebrow: 'AGENTE DE ENGAJAMENTO · PROMPT',
+    title: 'No agent.py fica o prompt de sistema',
+    cardText:
+      'No agent.py fica o prompt de sistema, que orienta o modelo sobre o papel do agente, as ferramentas disponíveis, os dados necessários e o formato das respostas. Ele também instrui o modelo a não inventar resultados, a pedir informações que estejam faltando e a não tentar concluir o resultado final do estudante.',
+    footerLeft: 'Karyne · Diretrizes do System Prompt',
+  },
+
+  // 44 — FORMATO DAS RESPOSTAS DO MODELO (LIGHT)
+  {
+    id: 44,
+    layout: 'single-card',
+    theme: 'light',
+    speakerGroup: 'KaryneAgente',
+    eyebrow: 'AGENTE DE ENGAJAMENTO · PROMPT',
+    title: 'Formato das respostas do modelo',
+    cardText:
+      'Para solicitar uma ferramenta, o modelo deve responder em JSON com o nome da ação e seus argumentos; para responder diretamente ou pedir um dado, usa outro formato JSON.',
+    footerLeft: 'Karyne · Contratos JSON Estruturados',
+  },
+
+  // 45 — GEMINI OU OLLAMA (LIGHT)
+  {
+    id: 45,
+    layout: 'cards-row',
+    theme: 'light',
+    speakerGroup: 'KaryneAgente',
+    eyebrow: 'AGENTE DE ENGAJAMENTO · MODELOS',
+    title: 'O agente pode usar o Gemini ou um modelo local pelo Ollama.',
+    columns: 2,
+    cards: [
+      {
+        eyebrow: 'GEMINI',
+        title: '',
+        body: 'O Gemini usa a biblioteca google-genai.',
+      },
+      {
+        eyebrow: 'OLLAMA',
+        title: '',
+        body: 'Essa escolha é feita pela configuração LLM_PROVIDER. O Ollama recebe uma solicitação local com o modelo configurado.',
+      },
+    ],
+    callout: {
+      tone: 'teal',
+      text: 'A função chamar_modelo() encaminha a conversa para o provedor escolhido.',
+    },
+    footerLeft: 'Karyne · Alternância Cloud e Local via LLM_PROVIDER',
+  },
+
+  // 46 — QUANDO FACO UMA PERGUNTA, O FLUXO E ESTE (LIGHT)
+  {
+    id: 46,
+    layout: 'cards-row',
+    theme: 'light',
+    speakerGroup: 'KaryneAgente',
+    eyebrow: 'AGENTE DE ENGAJAMENTO · FLUXO',
+    title: 'Quando faço uma pergunta, o fluxo é este',
+    columns: 4,
+    topAccent: 'teal',
+    cards: [
+      {
+        eyebrow: '01',
+        title: '',
+        body: 'main.py recebe o texto e chama conversar().',
+      },
+      {
+        eyebrow: '02',
+        title: '',
+        body: 'O agente envia a pergunta e o prompt de sistema ao modelo.',
+      },
+      {
+        eyebrow: '03',
+        title: '',
+        body: 'O modelo interpreta o pedido e devolve um JSON indicando a ferramenta e os argumentos — por exemplo, estudante, módulo, apresentação e semana limite.',
+      },
+      {
+        eyebrow: '04',
+        title: '',
+        body: 'O agente extrai e valida o JSON, confere se a ação está entre as três ferramentas permitidas e converte os valores numéricos necessários. Então chama a função correspondente em tools.py.',
+      },
+    ],
+    footerLeft: 'Karyne · Fluxo de Execução em 4 Etapas',
+  },
+
+  // 47 — A FERRAMENTA CONSULTA OS CSVS E RETORNA RESULTADOS (LIGHT)
+  {
+    id: 47,
+    layout: 'single-card',
+    theme: 'light',
+    speakerGroup: 'KaryneAgente',
+    eyebrow: 'AGENTE DE ENGAJAMENTO · FLUXO',
+    title: 'A ferramenta consulta os CSVs e retorna os resultados calculados',
+    cardText:
+      'O agente envia esses resultados de volta ao modelo, que prepara uma resposta em linguagem natural. Por fim, o main.py mostra a resposta no terminal. Assim,',
+    boldHighlight:
+      'o modelo interpreta a pergunta e explica o resultado; os cálculos são feitos pelas ferramentas Python a partir dos dados.',
+    footerLeft: 'Karyne · Separação entre Raciocínio e Cálculo',
+  },
+
+  // 48 — EM RESUMO (DARK)
+  {
+    id: 48,
+    layout: 'single-card',
+    theme: 'dark',
+    speakerGroup: 'KaryneAgente',
+    eyebrow: 'AGENTE DE ENGAJAMENTO · EM RESUMO',
+    title: 'Em resumo',
+    cardText:
+      'Em resumo, o agente conecta uma pergunta feita em linguagem natural aos dados do OULAD: o modelo escolhe o caminho, as ferramentas fazem a consulta e os cálculos, e o agente apresenta o resultado de forma compreensível.',
+    footerLeft: 'Karyne · Síntese do Agente de Engajamento',
+  },
+
+  // =====================================================================
+  // KENNETH — AGENTE DE CALENDÁRIO ACADÊMICO & DEMO FINAL (Slides 49–56)
+  // =====================================================================
+
+  // 49 — KENNETH · ESCOPO E DADOS OULAD (DARK)
+  {
+    id: 49,
     layout: 'two-column-bars',
     theme: 'dark',
     speakerGroup: 'Kenneth',
@@ -580,9 +1221,9 @@ export const DECK_SLIDES: DeckSlide[] = [
     footerLeft: 'Kenneth Veras · Frente Chatbot · OULAD (Kuzilek et al., 2017)',
   },
 
-  // 24 — KENNETH · FLUXO REACT (LIGHT)
+  // 50 — KENNETH · FLUXO REACT (LIGHT)
   {
-    id: 24,
+    id: 50,
     layout: 'cards-row',
     theme: 'light',
     speakerGroup: 'Kenneth',
@@ -619,9 +1260,9 @@ export const DECK_SLIDES: DeckSlide[] = [
     footerLeft: 'Kenneth Veras · Arquitetura ReAct e Validação Pydantic',
   },
 
-  // 25 — KENNETH · TRES FERRAMENTAS ESPECIALIZADAS (DARK)
+  // 51 — KENNETH · TRES FERRAMENTAS ESPECIALIZADAS (DARK)
   {
-    id: 25,
+    id: 51,
     layout: 'cards-row',
     theme: 'dark',
     speakerGroup: 'Kenneth',
@@ -655,9 +1296,9 @@ export const DECK_SLIDES: DeckSlide[] = [
     footerLeft: 'Kenneth Veras · tools.py e contrato de saída determinístico',
   },
 
-  // 26 — KENNETH · UMA ARQUITETURA, SEIS MODELOS (LIGHT)
+  // 52 — KENNETH · UMA ARQUITETURA, SEIS MODELOS (LIGHT)
   {
-    id: 26,
+    id: 52,
     layout: 'cards-row',
     theme: 'light',
     speakerGroup: 'Kenneth',
@@ -689,9 +1330,9 @@ export const DECK_SLIDES: DeckSlide[] = [
     footerLeft: 'Kenneth Veras · Orquestração Multi-provider',
   },
 
-  // 27 — KENNETH · QUALIDADE E BENCHMARK 180 EXECUCOES (DARK)
+  // 53 — KENNETH · QUALIDADE E BENCHMARK 180 EXECUCOES (DARK)
   {
-    id: 27,
+    id: 53,
     layout: 'two-column-bars',
     theme: 'dark',
     speakerGroup: 'Kenneth',
@@ -740,9 +1381,9 @@ export const DECK_SLIDES: DeckSlide[] = [
     footerLeft: 'Kenneth Veras · Engenharia de Software e Desenho Experimental',
   },
 
-  // 28 — KENNETH · OBSERVACOES PRELIMINARES (LIGHT)
+  // 54 — KENNETH · OBSERVACOES PRELIMINARES (LIGHT)
   {
-    id: 28,
+    id: 54,
     layout: 'cards-row',
     theme: 'light',
     speakerGroup: 'Kenneth',
@@ -778,14 +1419,14 @@ export const DECK_SLIDES: DeckSlide[] = [
     footerLeft: 'Kenneth Veras · Observações Preliminares do Benchmark',
   },
 
-  // 29 — KENNETH · DEMONSTRACAO AO VIVO (DARK)
+  // 55 — KENNETH · DEMONSTRACAO AO VIVO (DARK)
   {
-    id: 29,
+    id: 55,
     layout: 'demo-cases',
     theme: 'dark',
     speakerGroup: 'Kenneth',
     eyebrow: '09 / DEMONSTRAÇÃO AO VIVO · KENNETH',
-    title: 'Agora, o agente em funcionamento',
+    title: 'Agente em funcionamento - Kenneth',
     subtitle: 'Executar ao vivo com Gemini e observar a resposta fundamentada junto ao fluxo ReAct.',
     cases: [
       {
@@ -819,9 +1460,9 @@ export const DECK_SLIDES: DeckSlide[] = [
     footerLeft: '[9] README do agente Kenneth · branch agente-kenneth',
   },
 
-  // 30 — CONCLUSAO E REFERENCIAS (LIGHT)
+  // 56 — CONCLUSAO E REFERENCIAS (LIGHT)
   {
-    id: 30,
+    id: 56,
     layout: 'conclusion-refs',
     theme: 'light',
     speakerGroup: 'Kenneth',

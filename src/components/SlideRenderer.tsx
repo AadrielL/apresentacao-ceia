@@ -174,17 +174,142 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
   }
 
   // =========================================================================
-  // STANDARD HEADER FOR SLIDES 02–30
+  // 1B. SECTION DIVIDER WITH ORBITAL DIAGRAM (Slides 08 & 15)
+  // =========================================================================
+  if (slide.layout === 'section-divider') {
+    return (
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center min-h-[420px]">
+        <div className="lg:col-span-7 flex flex-col gap-5">
+          {slide.eyebrow && (
+            <motion.div
+              variants={blockVariants}
+              initial={initialFlag}
+              animate="visible"
+              className={eyebrowClass}
+            >
+              {slide.eyebrow}
+            </motion.div>
+          )}
+
+          <div className="min-h-[160px]">
+            <AnimatePresence mode="wait">
+              {stage >= 2 && (
+                <motion.h1
+                  key={`sec-title-${slide.id}`}
+                  variants={blockVariants}
+                  initial={initialFlag}
+                  animate="visible"
+                  exit="exit"
+                  className="font-heading text-3xl sm:text-[42px] font-medium tracking-tight text-[#F5F7FA] leading-[1.15]"
+                >
+                  {slide.titleLines.map((line, i) => (
+                    <span key={i} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </motion.h1>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
+
+        <div className="lg:col-span-5 min-h-[260px] flex items-center justify-center">
+          <AnimatePresence mode="wait">
+            {stage >= 3 && (
+              <motion.div
+                key={`sec-orbital-${slide.id}`}
+                variants={blockVariants}
+                initial={initialFlag}
+                animate="visible"
+                exit="exit"
+                className="w-full"
+              >
+                <OrbitalHeroDiagram />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </div>
+    );
+  }
+
+  // =========================================================================
+  // 1C. STATEMENT MARK (Slide 36 — Karyne Engagement Agent Opener)
+  // =========================================================================
+  if (slide.layout === 'statement-mark') {
+    return (
+      <div className="flex flex-col justify-between min-h-[410px] py-2">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+          <div className="lg:col-span-8 flex flex-col gap-5">
+            {slide.eyebrow && (
+              <motion.div
+                variants={blockVariants}
+                initial={initialFlag}
+                animate="visible"
+                className={eyebrowClass}
+              >
+                {slide.eyebrow}
+              </motion.div>
+            )}
+
+            <div className="min-h-[160px]">
+              <AnimatePresence mode="wait">
+                {stage >= 2 && (
+                  <motion.h1
+                    key={`stmt-${slide.id}`}
+                    variants={blockVariants}
+                    initial={initialFlag}
+                    animate="visible"
+                    exit="exit"
+                    className="font-heading text-3xl sm:text-[40px] font-normal tracking-tight text-[#F5F7FA] leading-[1.22]"
+                  >
+                    {slide.statement}
+                  </motion.h1>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+
+          <div className="lg:col-span-4 flex items-end justify-end min-h-[120px]">
+            <AnimatePresence mode="wait">
+              {stage >= 3 && (
+                <motion.div
+                  key={`mark-${slide.id}`}
+                  variants={blockVariants}
+                  initial={initialFlag}
+                  animate="visible"
+                  exit="exit"
+                  className="font-heading text-[88px] sm:text-[108px] font-light text-[#4CE0C2] leading-none select-none pr-4"
+                >
+                  {slide.mark}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
+
+        <div className="mt-10 text-xs font-medium tracking-[0.22em] uppercase text-[#4CE0C2]/80">
+          {slide.authorTag}
+        </div>
+      </div>
+    );
+  }
+
+  // =========================================================================
+  // STANDARD HEADER FOR REMAINING SLIDES
   // =========================================================================
   const headerBlock = (
     <div className="mb-6">
       {slide.eyebrow && <div className={`${eyebrowClass} mb-2`}>{slide.eyebrow}</div>}
       <h2 className={titleClass}>{slide.title}</h2>
+      {slide.layout === 'cards-row' && slide.subtitle && (
+        <p className={`text-base sm:text-lg mt-2 ${mutedTextClass}`}>{slide.subtitle}</p>
+      )}
     </div>
   );
 
   // =========================================================================
-  // 2. CARDS ROW (3, 4, or 5 columns)
+  // 2. CARDS ROW (2, 3, 4, or 5 columns)
   // =========================================================================
   if (slide.layout === 'cards-row') {
     const gridColsClass =
@@ -192,10 +317,14 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
         ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-5'
         : slide.columns === 4
           ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
-          : 'grid-cols-1 md:grid-cols-3';
+          : slide.columns === 3
+            ? 'grid-cols-1 md:grid-cols-3'
+            : 'grid-cols-1 lg:grid-cols-2';
 
-    // Determine exact stage unlock threshold per card index
     const unlockStageForIdx = (idx: number): 1 | 2 | 3 => {
+      if (slide.columns === 2) {
+        return idx === 0 ? 1 : 2;
+      }
       if (slide.columns === 3) {
         return idx === 0 ? 1 : idx === 1 ? 2 : 3;
       }
@@ -210,7 +339,7 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
       <div className="flex flex-col justify-between gap-6">
         {headerBlock}
 
-        <div className={`grid ${gridColsClass} gap-4 items-stretch`}>
+        <div className={`grid ${gridColsClass} gap-4 sm:gap-5 items-stretch`}>
           {slide.cards.map((card, idx) => {
             const threshold = unlockStageForIdx(idx);
             const showCard = stage >= threshold;
@@ -236,7 +365,7 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
                           ? (e) => handleCopy(copyId, card.eyebrow, e)
                           : undefined
                       }
-                      className={`w-full rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden transition-colors ${cardSurfaceClass} ${
+                      className={`w-full rounded-2xl p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden transition-colors ${cardSurfaceClass} ${
                         card.dashed
                           ? 'border-dashed'
                           : isDark
@@ -252,60 +381,156 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
                         />
                       )}
 
-                      <div>
-                        <div className="flex items-start justify-between gap-2 mb-3">
-                          <div
-                            className={`${
-                              card.codeTitle
-                                ? `font-mono text-xs font-medium ${
-                                    isDark ? 'text-[#4CE0C2]' : 'text-[#1B7A6E]'
-                                  } break-all`
-                                : `text-[11px] font-semibold tracking-wider uppercase ${
-                                    isDark
-                                      ? 'text-[#4CE0C2]'
-                                      : card.eyebrow === 'RAYSSA' ||
-                                          card.eyebrow === 'ARTHUR'
-                                        ? 'text-[#C85A3F]'
-                                        : 'text-[#1B7A6E]'
-                                  }`
-                            }`}
-                          >
-                            {card.eyebrow}
-                          </div>
-
-                          {card.codeTitle && (
-                            <span
-                              className={`shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded ${
-                                isCopied
-                                  ? 'bg-[#4CE0C2] text-[#111A2C] font-semibold'
-                                  : 'bg-[#111A2C]/60 text-[#A5B2C6]'
+                      <div className="flex flex-col h-full justify-between gap-3">
+                        <div>
+                          {card.commandLabel && (
+                            <div
+                              className={`text-[10px] font-semibold uppercase tracking-widest mb-2 ${
+                                isDark ? 'text-[#A5B2C6]' : 'text-[#525B69]'
                               }`}
                             >
-                              {isCopied ? 'Copiado' : 'Copiar'}
-                            </span>
+                              {card.commandLabel}
+                            </div>
+                          )}
+
+                          {(card.eyebrow || card.codeTitle) && (
+                            <div className="flex items-start justify-between gap-2 mb-3">
+                              <div
+                                className={`${
+                                  card.codeTitle
+                                    ? `font-mono text-xs sm:text-[13px] font-medium ${
+                                        isDark ? 'text-[#4CE0C2]' : 'text-[#1B7A6E]'
+                                      } break-all`
+                                    : `text-[11px] font-semibold tracking-wider uppercase ${
+                                        isDark
+                                          ? 'text-[#4CE0C2]'
+                                          : card.eyebrow === 'RAYSSA' ||
+                                              card.eyebrow === 'ARTHUR'
+                                            ? 'text-[#C85A3F]'
+                                            : 'text-[#1B7A6E]'
+                                      }`
+                                }`}
+                              >
+                                {card.eyebrow}
+                              </div>
+
+                              {card.codeTitle && (
+                                <span
+                                  className={`shrink-0 text-[10px] font-mono px-2 py-0.5 rounded border ${
+                                    isCopied
+                                      ? isDark
+                                        ? 'bg-[#4CE0C2] text-[#111A2C] border-[#4CE0C2] font-semibold'
+                                        : 'bg-[#1B7A6E] text-white border-[#1B7A6E] font-semibold'
+                                      : isDark
+                                        ? 'bg-[#111A2C]/70 text-[#A5B2C6] border-[#2B3B58]'
+                                        : 'bg-[#F5F2EB] text-[#525B69] border-[#DFDBD2]'
+                                  }`}
+                                >
+                                  {isCopied ? 'Copiado' : 'Copiar'}
+                                </span>
+                              )}
+                            </div>
+                          )}
+
+                          {card.title && (
+                            <h3
+                              className={`font-heading text-[17px] font-semibold leading-snug mb-2 ${
+                                isDark ? 'text-[#F5F7FA]' : 'text-[#111A2C]'
+                              }`}
+                            >
+                              {card.title}
+                            </h3>
+                          )}
+
+                          {card.body && (
+                            <p
+                              className={`text-[14px] leading-relaxed ${
+                                slide.columns === 2 && !card.title
+                                  ? isDark
+                                    ? 'text-[#E2E8F0] text-[15px]'
+                                    : 'text-[#111A2C] text-[15px]'
+                                  : mutedTextClass
+                              }`}
+                            >
+                              {card.body}
+                            </p>
+                          )}
+
+                          {card.paragraphs && (
+                            <div className="space-y-3">
+                              {card.paragraphs.map((p, pIdx) => (
+                                <p
+                                  key={pIdx}
+                                  className={`text-[14.5px] leading-relaxed ${
+                                    isDark ? 'text-[#E2E8F0]' : 'text-[#111A2C]'
+                                  }`}
+                                >
+                                  {p}
+                                </p>
+                              ))}
+                            </div>
+                          )}
+
+                          {card.groupedItems && (
+                            <div className="space-y-5">
+                              {card.groupedItems.map((grp, gIdx) => (
+                                <div key={gIdx}>
+                                  <div
+                                    className={`text-[11px] font-semibold tracking-wider uppercase mb-1 ${
+                                      isDark ? 'text-[#4CE0C2]' : 'text-[#1B7A6E]'
+                                    }`}
+                                  >
+                                    {grp.eyebrow}
+                                  </div>
+                                  <p
+                                    className={`text-[15px] leading-relaxed ${
+                                      isDark ? 'text-[#E2E8F0]' : 'text-[#111A2C]'
+                                    }`}
+                                  >
+                                    {grp.body}
+                                  </p>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+
+                          {card.bigStatement && (
+                            <div className="py-4 flex flex-col justify-center">
+                              <div className="font-heading text-2xl sm:text-3xl font-normal text-[#111A2C] leading-snug">
+                                {card.bigStatement.darkText}
+                              </div>
+                              <div className="font-heading text-2xl sm:text-3xl font-medium text-[#1B7A6E] leading-snug">
+                                {card.bigStatement.accentText}
+                              </div>
+                            </div>
+                          )}
+
+                          {card.stackedTerms && (
+                            <div className="py-2 space-y-1.5">
+                              {card.stackedTerms.map((term) => (
+                                <div
+                                  key={term}
+                                  className={`font-heading text-2xl sm:text-[28px] font-normal leading-snug ${
+                                    isDark ? 'text-[#F5F7FA]' : 'text-[#111A2C]'
+                                  }`}
+                                >
+                                  {term}
+                                </div>
+                              ))}
+                            </div>
                           )}
                         </div>
 
-                        {card.title && (
-                          <h3
-                            className={`font-heading text-[17px] font-semibold leading-snug mb-2 ${
-                              isDark ? 'text-[#F5F7FA]' : 'text-[#111A2C]'
-                            }`}
+                        {card.subnote && (
+                          <div
+                            className={`mt-2 pt-3 border-t text-xs leading-relaxed ${
+                              isDark ? 'border-[#26344D]' : 'border-[#EAE6DD]'
+                            } ${mutedTextClass}`}
                           >
-                            {card.title}
-                          </h3>
+                            {card.subnote}
+                          </div>
                         )}
-
-                        <p className={`text-[13.5px] leading-relaxed ${mutedTextClass}`}>
-                          {card.body}
-                        </p>
                       </div>
-
-                      {card.subnote && (
-                        <div className={`mt-4 pt-2 border-t text-xs ${mutedTextClass}`}>
-                          {card.subnote}
-                        </div>
-                      )}
                     </motion.article>
                   )}
                 </AnimatePresence>
@@ -336,9 +561,350 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
   }
 
   // =========================================================================
-  // 3. SPLIT HIGHLIGHT (Slides 03, 08, 09, 14)
+  // 2B. SINGLE CARD (Slides 09, 13, 14, 17, 20, 22, 43, 44, 47, 48)
+  // =========================================================================
+  if (slide.layout === 'single-card') {
+    return (
+      <div className="flex flex-col gap-6 max-w-5xl">
+        <motion.div
+          variants={blockVariants}
+          initial={initialFlag}
+          animate="visible"
+          className="mb-1"
+        >
+          {slide.eyebrow && <div className={`${eyebrowClass} mb-2`}>{slide.eyebrow}</div>}
+          <h2 className={titleClass}>{slide.title}</h2>
+          {slide.subtitle && (
+            <p className={`text-base sm:text-lg mt-2 leading-relaxed ${mutedTextClass}`}>
+              {slide.subtitle}
+            </p>
+          )}
+          {slide.showDash && <div className="w-12 h-1 rounded-full bg-[#4CE0C2] mt-4" />}
+        </motion.div>
+
+        <div className="min-h-[120px]">
+          <AnimatePresence mode="wait">
+            {stage >= 2 && (
+              <motion.div
+                key={`single-card-${slide.id}`}
+                variants={blockVariants}
+                initial={initialFlag}
+                animate="visible"
+                exit="exit"
+                className={`rounded-2xl p-6 sm:p-8 ${cardSurfaceClass}`}
+              >
+                <p
+                  className={`text-base sm:text-[18px] leading-relaxed ${
+                    isDark ? 'text-[#E2E8F0]' : 'text-[#1E293B]'
+                  }`}
+                >
+                  {slide.cardText}
+                  {slide.boldHighlight && stage >= 3 && (
+                    <>
+                      {' '}
+                      <motion.strong
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 0.28 }}
+                        className={isDark ? 'text-[#F5F7FA]' : 'text-[#111A2C] font-semibold'}
+                      >
+                        {slide.boldHighlight}
+                      </motion.strong>
+                    </>
+                  )}
+                </p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        {slide.callout && (
+          <div className="min-h-[48px]">
+            <AnimatePresence mode="wait">
+              {stage >= 3 && (
+                <motion.div
+                  key={`single-callout-${slide.id}`}
+                  variants={blockVariants}
+                  initial={initialFlag}
+                  animate="visible"
+                  exit="exit"
+                >
+                  <div
+                    className={`border-l-3 pl-4 py-1 text-sm leading-relaxed ${
+                      isDark
+                        ? 'border-[#4CE0C2] text-[#CBD5E1]'
+                        : 'border-[#1B7A6E] text-[#525B69]'
+                    }`}
+                  >
+                    {slide.callout.text}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  // =========================================================================
+  // 2C. SPLIT CARDS BULLETS (Slide 12 — CFP + Revisão às Cegas)
+  // =========================================================================
+  if (slide.layout === 'split-cards-bullets') {
+    const firstBullets = slide.leftBullets.slice(0, 3);
+    const restBullets = slide.leftBullets.slice(3);
+
+    return (
+      <div className="flex flex-col gap-6">
+        {headerBlock}
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+          {/* Left card */}
+          <motion.div
+            variants={blockVariants}
+            initial={initialFlag}
+            animate="visible"
+            className={`rounded-2xl p-6 sm:p-7 ${cardSurfaceClass}`}
+          >
+            <ul className="space-y-3.5 text-[15px] sm:text-base text-[#1E293B]">
+              {firstBullets.map((b, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="mt-2 w-2 h-2 rounded-full bg-[#1B7A6E] shrink-0" />
+                  <span>{b}</span>
+                </li>
+              ))}
+              {stage >= 2 &&
+                restBullets.map((b, i) => (
+                  <motion.li
+                    key={i}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.28 }}
+                    className="flex items-start gap-3"
+                  >
+                    <span className="mt-2 w-2 h-2 rounded-full bg-[#1B7A6E] shrink-0" />
+                    <span>{b}</span>
+                  </motion.li>
+                ))}
+            </ul>
+          </motion.div>
+
+          {/* Right card */}
+          <div className="min-w-0 flex">
+            <AnimatePresence mode="wait">
+              {stage >= 3 && (
+                <motion.div
+                  key="cfp-blind-card"
+                  variants={blockVariants}
+                  initial={initialFlag}
+                  animate="visible"
+                  exit="exit"
+                  className={`w-full rounded-2xl p-6 sm:p-7 ${cardSurfaceClass}`}
+                >
+                  <div className={`${eyebrowClass} mb-3`}>{slide.rightEyebrow}</div>
+                  <p className="text-[15px] sm:text-base text-[#1E293B] leading-relaxed">
+                    {slide.rightBody}
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // =========================================================================
+  // 2D. CODE TREE (Slide 39 — Estrutura simplificada Karyne)
+  // =========================================================================
+  if (slide.layout === 'code-tree') {
+    return (
+      <div className="flex flex-col gap-6 max-w-5xl">
+        {headerBlock}
+
+        <motion.div
+          variants={blockVariants}
+          initial={initialFlag}
+          animate="visible"
+          className={`rounded-2xl p-6 sm:p-8 ${cardSurfaceClass} space-y-6 font-mono text-sm sm:text-[15px]`}
+        >
+          <div>
+            <div className="text-[#111A2C] font-semibold mb-1.5">{slide.blocks[0].heading}</div>
+            <div className="space-y-1 text-[#334155]">
+              {slide.blocks[0].lines.map((line, idx) => (
+                <div key={idx}>{line}</div>
+              ))}
+            </div>
+          </div>
+
+          <AnimatePresence mode="wait">
+            {stage >= 2 && slide.blocks[1] && (
+              <motion.div
+                key="code-tree-block2"
+                variants={blockVariants}
+                initial={initialFlag}
+                animate="visible"
+                exit="exit"
+                className="pt-4 border-t border-[#DFDBD2]"
+              >
+                <div className="text-[#1B7A6E] font-semibold mb-1.5">
+                  {slide.blocks[1].heading}
+                </div>
+                <div className="space-y-1 text-[#334155]">
+                  {slide.blocks[1].lines.map((line, idx) => (
+                    <div key={idx}>{line}</div>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.div>
+      </div>
+    );
+  }
+
+  // =========================================================================
+  // 2E. GRID 2x2 (Slide 42 — Três ferramentas + lista resumo)
+  // =========================================================================
+  if (slide.layout === 'grid-2x2') {
+    return (
+      <div className="flex flex-col gap-6">
+        {headerBlock}
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+          {/* Card 1 (Stage 1) */}
+          <motion.div
+            variants={blockVariants}
+            initial={initialFlag}
+            animate="visible"
+            className={`rounded-2xl p-5 sm:p-6 ${cardSurfaceClass}`}
+          >
+            <div className="text-[11px] font-mono font-semibold tracking-wider uppercase text-[#1B7A6E] mb-2">
+              {slide.cards[0].eyebrow}
+            </div>
+            <p className="text-[15px] text-[#1E293B] leading-relaxed">{slide.cards[0].body}</p>
+          </motion.div>
+
+          {/* Card 2 (Stage 2) */}
+          <div className="min-w-0 flex">
+            <AnimatePresence mode="wait">
+              {stage >= 2 && (
+                <motion.div
+                  key="g2x2-c2"
+                  variants={blockVariants}
+                  initial={initialFlag}
+                  animate="visible"
+                  exit="exit"
+                  className={`w-full rounded-2xl p-5 sm:p-6 ${cardSurfaceClass}`}
+                >
+                  <div className="text-[11px] font-mono font-semibold tracking-wider uppercase text-[#1B7A6E] mb-2">
+                    {slide.cards[1].eyebrow}
+                  </div>
+                  <p className="text-[15px] text-[#1E293B] leading-relaxed">
+                    {slide.cards[1].body}
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* Card 3 (Stage 2) */}
+          <div className="min-w-0 flex">
+            <AnimatePresence mode="wait">
+              {stage >= 2 && (
+                <motion.div
+                  key="g2x2-c3"
+                  variants={blockVariants}
+                  initial={initialFlag}
+                  animate="visible"
+                  exit="exit"
+                  className={`w-full rounded-2xl p-5 sm:p-6 ${cardSurfaceClass}`}
+                >
+                  <div className="text-[11px] font-mono font-semibold tracking-wider uppercase text-[#1B7A6E] mb-2">
+                    {slide.cards[2].eyebrow}
+                  </div>
+                  <p className="text-[15px] text-[#1E293B] leading-relaxed">
+                    {slide.cards[2].body}
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* Card 4 Summary List (Stage 3) */}
+          <div className="min-w-0 flex">
+            <AnimatePresence mode="wait">
+              {stage >= 3 && (
+                <motion.div
+                  key="g2x2-summary"
+                  variants={blockVariants}
+                  initial={initialFlag}
+                  animate="visible"
+                  exit="exit"
+                  className={`w-full rounded-2xl p-5 sm:p-6 flex flex-col justify-center font-mono text-lg sm:text-xl font-medium text-[#111A2C] space-y-1 ${cardSurfaceClass}`}
+                >
+                  {slide.summaryLines.map((ln) => (
+                    <div key={ln}>{ln}</div>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // =========================================================================
+  // 3. SPLIT HIGHLIGHT (Slides 03, 08, 09, 11, 24)
   // =========================================================================
   if (slide.layout === 'split-highlight') {
+    if (slide.leftVariant === 'cfp-big') {
+      return (
+        <div className="flex flex-col gap-8">
+          {headerBlock}
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <motion.div
+              variants={blockVariants}
+              initial={initialFlag}
+              animate="visible"
+              className="lg:col-span-5 flex flex-col gap-4 py-4"
+            >
+              <div className="font-heading text-5xl sm:text-6xl font-normal tracking-tight text-[#F5F7FA]">
+                {slide.leftHeading}
+              </div>
+              <div className="w-12 h-1 rounded-full bg-[#4CE0C2]" />
+              {slide.leftLines?.map((ln, idx) => (
+                <div key={idx} className="text-lg italic text-[#CBD5E1]">
+                  {ln.replace(/\*/g, '')}
+                </div>
+              ))}
+            </motion.div>
+
+            <div className="lg:col-span-7 min-h-[140px]">
+              <AnimatePresence mode="wait">
+                {stage >= 2 && (
+                  <motion.div
+                    key="cfp-big-right"
+                    variants={blockVariants}
+                    initial={initialFlag}
+                    animate="visible"
+                    exit="exit"
+                    className={`rounded-2xl p-7 sm:p-8 ${cardSurfaceClass}`}
+                  >
+                    <p className="text-lg sm:text-xl text-[#E2E8F0] leading-relaxed">
+                      {slide.rightSubtext}
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
     const splitIdx = Math.ceil(slide.rightChecks.length / 2);
     const checksFirst = slide.rightChecks.slice(0, splitIdx);
     const checksRest = slide.rightChecks.slice(splitIdx);
@@ -495,7 +1061,6 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
         {headerBlock}
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-          {/* Left: Prompt Vago (Stage 1) */}
           <motion.div
             variants={blockVariants}
             initial={initialFlag}
@@ -513,7 +1078,6 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
             </div>
           </motion.div>
 
-          {/* Right: Prompt Estruturado (Stage 2) */}
           <div className="min-w-0 flex">
             <AnimatePresence mode="wait">
               {stage >= 2 && (
@@ -623,7 +1187,7 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
   }
 
   // =========================================================================
-  // 6. QR SPLIT (Slide 18)
+  // 6. QR SPLIT (Slide 31)
   // =========================================================================
   if (slide.layout === 'qr-split') {
     return (
@@ -710,7 +1274,7 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
   }
 
   // =========================================================================
-  // 7. EDITORIAL TEXT (Slides 15 & 16)
+  // 7. EDITORIAL TEXT
   // =========================================================================
   if (slide.layout === 'editorial-text') {
     return (
@@ -761,7 +1325,7 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
   }
 
   // =========================================================================
-  // 8. TWO COLUMN BARS (Slides 17, 23, 27)
+  // 8. TWO COLUMN BARS (Theme-aware for both Dark & Light slides!)
   // =========================================================================
   if (slide.layout === 'two-column-bars') {
     const col1 = slide.columns[0];
@@ -777,6 +1341,22 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
     const col2ParFirst = col2Pars.slice(0, 1);
     const col2ParLast = col2Pars.slice(1);
 
+    const colHeadingClass = isDark
+      ? 'font-heading text-2xl sm:text-3xl font-semibold text-[#F5F7FA] leading-tight'
+      : 'font-heading text-2xl sm:text-3xl font-semibold text-[#111A2C] leading-tight';
+
+    const colParaClass = isDark
+      ? 'text-[15px] leading-relaxed text-[#CBD5E1]'
+      : 'text-[15px] leading-relaxed text-[#334155]';
+
+    const colBulletLabelClass = isDark
+      ? 'text-[#F5F7FA] font-semibold block'
+      : 'text-[#111A2C] font-semibold block';
+
+    const colBulletTextClass = isDark ? 'text-[#A5B2C6]' : 'text-[#525B69]';
+
+    const colBulletLastTextClass = isDark ? 'text-[#D7E0EE]' : 'text-[#334155]';
+
     return (
       <div className="flex flex-col gap-8">
         {headerBlock}
@@ -790,23 +1370,24 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
             style={{ borderLeftColor: barColor1 }}
             className="lg:col-span-5 border-l-4 pl-6 py-1 flex flex-col gap-3"
           >
-            <div className={eyebrowClass}>{col1.eyebrow}</div>
-            <h3 className="font-heading text-2xl sm:text-3xl font-semibold text-[#F5F7FA] leading-tight">
-              {col1.heading}
-            </h3>
+            <div
+              style={{ color: barColor1 }}
+              className="text-[11px] font-semibold tracking-[0.22em] uppercase"
+            >
+              {col1.eyebrow}
+            </div>
+            <h3 className={colHeadingClass}>{col1.heading}</h3>
             {col1.paragraphs?.map((p, idx) => (
-              <p key={idx} className="text-[15px] leading-relaxed text-[#CBD5E1]">
+              <p key={idx} className={colParaClass}>
                 {p}
               </p>
             ))}
             {col1.bullets && (
               <ul className="space-y-3 mt-1">
                 {col1.bullets.map((b, idx) => (
-                  <li key={idx} className="text-sm leading-relaxed text-[#CBD5E1]">
-                    {b.label && (
-                      <strong className="text-[#F5F7FA] font-semibold block">{b.label}</strong>
-                    )}
-                    <span className="text-[#A5B2C6]">{b.text}</span>
+                  <li key={idx} className="text-sm leading-relaxed">
+                    {b.label && <strong className={colBulletLabelClass}>{b.label}</strong>}
+                    <span className={colBulletTextClass}>{b.text}</span>
                   </li>
                 ))}
               </ul>
@@ -828,16 +1409,14 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
                 >
                   <div
                     style={{ color: barColor2 }}
-                    className="text-[11px] font-medium tracking-[0.22em] uppercase"
+                    className="text-[11px] font-semibold tracking-[0.22em] uppercase"
                   >
                     {col2.eyebrow}
                   </div>
-                  <h3 className="font-heading text-2xl sm:text-3xl font-semibold text-[#F5F7FA] leading-tight">
-                    {col2.heading}
-                  </h3>
+                  <h3 className={colHeadingClass}>{col2.heading}</h3>
 
                   {col2ParFirst.map((p, idx) => (
-                    <p key={idx} className="text-[15px] leading-relaxed text-[#CBD5E1]">
+                    <p key={idx} className={colParaClass}>
                       {p}
                     </p>
                   ))}
@@ -845,11 +1424,9 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
                   {col2First.length > 0 && (
                     <ul className="space-y-3 mt-1">
                       {col2First.map((b, idx) => (
-                        <li key={idx} className="text-sm leading-relaxed text-[#CBD5E1]">
-                          {b.label && (
-                            <strong className="text-[#F5F7FA] font-semibold block">{b.label}</strong>
-                          )}
-                          <span className="text-[#A5B2C6]">{b.text}</span>
+                        <li key={idx} className="text-sm leading-relaxed">
+                          {b.label && <strong className={colBulletLabelClass}>{b.label}</strong>}
+                          <span className={colBulletTextClass}>{b.text}</span>
                         </li>
                       ))}
                     </ul>
@@ -866,18 +1443,21 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
                         className="flex flex-col gap-3 pt-1"
                       >
                         {col2ParLast.map((p, idx) => (
-                          <p key={idx} className="text-[15px] leading-relaxed text-[#CBD5E1]">
+                          <p key={idx} className={colParaClass}>
                             {p}
                           </p>
                         ))}
                         {col2Last.map((b, idx) => (
-                          <div key={idx} className="text-sm leading-relaxed text-[#CBD5E1]">
+                          <div key={idx} className="text-sm leading-relaxed">
                             {b.label && (
-                              <strong className="text-[#4CE0C2] font-semibold block">
+                              <strong
+                                style={{ color: barColor2 }}
+                                className="font-semibold block"
+                              >
                                 {b.label}
                               </strong>
                             )}
-                            <span className="text-[#D7E0EE]">{b.text}</span>
+                            <span className={colBulletLastTextClass}>{b.text}</span>
                           </div>
                         ))}
                       </motion.div>
@@ -893,14 +1473,13 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
   }
 
   // =========================================================================
-  // 9. AGENT FORMULA (Slide 19)
+  // 9. AGENT FORMULA (Slide 32)
   // =========================================================================
   if (slide.layout === 'agent-formula') {
     return (
       <div className="flex flex-col gap-8">
         {headerBlock}
 
-        {/* Stage 1: Formula equation boxes */}
         <motion.div
           variants={blockVariants}
           initial={initialFlag}
@@ -920,7 +1499,6 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
           </div>
         </motion.div>
 
-        {/* Stage 2: Centered bold tagline */}
         <div className="min-h-[40px] flex items-center justify-center">
           <AnimatePresence mode="wait">
             {stage >= 2 && (
@@ -940,7 +1518,6 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
           </AnimatePresence>
         </div>
 
-        {/* Stage 3: Coral bottom callout */}
         <div className="min-h-[54px]">
           <AnimatePresence mode="wait">
             {stage >= 3 && (
@@ -961,7 +1538,7 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
   }
 
   // =========================================================================
-  // 10. REACT CIRCLES (Slide 20)
+  // 10. REACT CIRCLES (Slide 33)
   // =========================================================================
   if (slide.layout === 'react-circles') {
     const circleStroke = (tone: 'teal' | 'terracotta' | 'periwinkle') =>
@@ -1017,7 +1594,7 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
   }
 
   // =========================================================================
-  // 11. ORBITAL DOMAINS (Slide 21)
+  // 11. ORBITAL DOMAINS (Slide 34)
   // =========================================================================
   if (slide.layout === 'orbital-domains') {
     return (
@@ -1054,7 +1631,7 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
   }
 
   // =========================================================================
-  // 12. DEMO CASES INTERACTIVE (Slide 29 — KENNETH LIVE DEMO)
+  // 12. DEMO CASES INTERACTIVE (Slide 55 — KENNETH LIVE DEMO)
   // =========================================================================
   if (slide.layout === 'demo-cases') {
     return (
@@ -1172,7 +1749,7 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
   }
 
   // =========================================================================
-  // 13. CONCLUSION & REFERENCES (Slide 30)
+  // 13. CONCLUSION & REFERENCES (Slide 56)
   // =========================================================================
   return (
     <div className="flex flex-col gap-5">

@@ -1,6 +1,13 @@
 export type SlideTheme = 'dark' | 'light';
 
-export type SpeakerGroup = 'Capa' | 'Arthur' | 'Karyne' | 'Adriel' | 'Rayssa' | 'Kenneth';
+export type SpeakerGroup =
+  | 'Capa'
+  | 'Arthur'
+  | 'Karyne'
+  | 'Adriel'
+  | 'Rayssa'
+  | 'KaryneAgente'
+  | 'Kenneth';
 
 export type CalloutTone = 'mint' | 'coral' | 'teal' | 'terracotta' | 'periwinkle';
 
@@ -16,6 +23,11 @@ export interface SimpleCard {
   subnote?: string;
   dashed?: boolean;
   codeTitle?: boolean;
+  commandLabel?: string;
+  paragraphs?: string[];
+  groupedItems?: { eyebrow: string; body: string }[];
+  bigStatement?: { darkText: string; accentText: string };
+  stackedTerms?: string[];
 }
 
 export interface BaseSlide {
@@ -36,7 +48,8 @@ export interface CoverSlide extends BaseSlide {
 
 export interface CardsRowSlide extends BaseSlide {
   layout: 'cards-row';
-  columns: 3 | 4 | 5;
+  columns: 2 | 3 | 4 | 5;
+  subtitle?: string;
   topAccent?: 'teal' | 'mint' | 'none';
   cards: SimpleCard[];
   callout?: CalloutBar;
@@ -44,7 +57,7 @@ export interface CardsRowSlide extends BaseSlide {
 
 export interface SplitHighlightSlide extends BaseSlide {
   layout: 'split-highlight';
-  leftVariant: 'key-idea' | 'flow-pills' | 'cfp-stamp' | 'postgres-cylinder';
+  leftVariant: 'key-idea' | 'flow-pills' | 'cfp-stamp' | 'postgres-cylinder' | 'cfp-big';
   leftEyebrow?: string;
   leftHeading?: string;
   leftLines?: string[];
@@ -156,6 +169,45 @@ export interface ConclusionRefsSlide extends BaseSlide {
   closingMessage: string;
 }
 
+export interface SectionDividerSlide extends BaseSlide {
+  layout: 'section-divider';
+  titleLines: string[];
+}
+
+export interface SingleCardSlide extends BaseSlide {
+  layout: 'single-card';
+  subtitle?: string;
+  showDash?: boolean;
+  cardText: string;
+  boldHighlight?: string;
+  callout?: CalloutBar;
+}
+
+export interface SplitCardsBulletsSlide extends BaseSlide {
+  layout: 'split-cards-bullets';
+  leftBullets: string[];
+  rightEyebrow: string;
+  rightBody: string;
+}
+
+export interface StatementMarkSlide extends BaseSlide {
+  layout: 'statement-mark';
+  statement: string;
+  mark: string;
+  authorTag: string;
+}
+
+export interface CodeTreeSlide extends BaseSlide {
+  layout: 'code-tree';
+  blocks: { heading: string; lines: string[] }[];
+}
+
+export interface Grid2x2Slide extends BaseSlide {
+  layout: 'grid-2x2';
+  cards: [SimpleCard, SimpleCard, SimpleCard];
+  summaryLines: string[];
+}
+
 export type DeckSlide =
   | CoverSlide
   | CardsRowSlide
@@ -169,4 +221,10 @@ export type DeckSlide =
   | ReactCirclesSlide
   | OrbitalDomainsSlide
   | DemoCasesSlide
-  | ConclusionRefsSlide;
+  | ConclusionRefsSlide
+  | SectionDividerSlide
+  | SingleCardSlide
+  | SplitCardsBulletsSlide
+  | StatementMarkSlide
+  | CodeTreeSlide
+  | Grid2x2Slide;
