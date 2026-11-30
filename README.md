@@ -25,6 +25,7 @@ Aplicacao interativa de apresentacao em **React + TypeScript + Tailwind CSS v4 +
 
 ## Controles de Navegacao
 
+* **Celular / Touch / Mouse:** De um **toque duplo (ou duplo clique)** no **lado direito** da tela para avancar e no **lado esquerdo** para voltar, ou deslize horizontalmente (*swipe*).
 * **`→`, `Espaco` ou `PageDown`:** Avanca na sequencia de 3 etapas do slide atual ou para o proximo slide.
 * **`←` ou `PageUp`:** Reverte exatamente a etapa atual ou retorna ao slide anterior.
 * **`Shift + →` / `Shift + ←`:** Salta diretamente para o proximo slide ou para o slide anterior.

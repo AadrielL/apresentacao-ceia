@@ -40,6 +40,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow: hidden;
+    touch-action: manipulation;
   }
 
   h1,

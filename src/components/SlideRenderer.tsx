@@ -83,12 +83,12 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
   };
 
   const eyebrowClass = isDark
-    ? 'text-[11px] font-medium tracking-[0.22em] uppercase text-[#4CE0C2]'
-    : 'text-[11px] font-semibold tracking-[0.22em] uppercase text-[#1B7A6E]';
+    ? 'text-[10.5px] sm:text-[11px] font-medium tracking-[0.22em] uppercase text-[#4CE0C2]'
+    : 'text-[10.5px] sm:text-[11px] font-semibold tracking-[0.22em] uppercase text-[#1B7A6E]';
 
   const titleClass = isDark
-    ? 'font-heading text-2xl sm:text-[34px] font-medium tracking-tight text-[#F5F7FA] leading-[1.18]'
-    : 'font-heading text-2xl sm:text-[34px] font-medium tracking-tight text-[#111A2C] leading-[1.18]';
+    ? 'font-heading text-xl sm:text-2xl md:text-[34px] font-medium tracking-tight text-[#F5F7FA] leading-[1.18]'
+    : 'font-heading text-xl sm:text-2xl md:text-[34px] font-medium tracking-tight text-[#111A2C] leading-[1.18]';
 
   const cardSurfaceClass = isDark
     ? 'bg-[#19243A] border border-[#2B3B58] text-[#F5F7FA]'
@@ -299,11 +299,11 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
   // STANDARD HEADER FOR REMAINING SLIDES
   // =========================================================================
   const headerBlock = (
-    <div className="mb-6">
-      {slide.eyebrow && <div className={`${eyebrowClass} mb-2`}>{slide.eyebrow}</div>}
+    <div className="mb-4 sm:mb-6">
+      {slide.eyebrow && <div className={`${eyebrowClass} mb-1.5 sm:mb-2`}>{slide.eyebrow}</div>}
       <h2 className={titleClass}>{slide.title}</h2>
       {slide.layout === 'cards-row' && slide.subtitle && (
-        <p className={`text-base sm:text-lg mt-2 ${mutedTextClass}`}>{slide.subtitle}</p>
+        <p className={`text-sm sm:text-base md:text-lg mt-1.5 sm:mt-2 ${mutedTextClass}`}>{slide.subtitle}</p>
       )}
     </div>
   );
@@ -347,7 +347,7 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
             const isCopied = copiedKey === copyId;
 
             return (
-              <div key={idx} className="min-w-0 flex">
+              <div key={idx} className={`min-w-0 flex ${!showCard ? 'hidden md:flex' : ''}`}>
                 <AnimatePresence mode="wait">
                   {showCard && (
                     <motion.article
@@ -365,6 +365,7 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
                           ? (e) => handleCopy(copyId, card.eyebrow, e)
                           : undefined
                       }
+                      data-interactive={card.codeTitle ? 'true' : undefined}
                       className={`w-full rounded-2xl p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden transition-colors ${cardSurfaceClass} ${
                         card.dashed
                           ? 'border-dashed'
@@ -690,7 +691,7 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
           </motion.div>
 
           {/* Right card */}
-          <div className="min-w-0 flex">
+          <div className={`min-w-0 flex ${stage < 3 ? 'hidden lg:flex' : ''}`}>
             <AnimatePresence mode="wait">
               {stage >= 3 && (
                 <motion.div
@@ -786,7 +787,7 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
           </motion.div>
 
           {/* Card 2 (Stage 2) */}
-          <div className="min-w-0 flex">
+          <div className={`min-w-0 flex ${stage < 2 ? 'hidden md:flex' : ''}`}>
             <AnimatePresence mode="wait">
               {stage >= 2 && (
                 <motion.div
@@ -809,7 +810,7 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
           </div>
 
           {/* Card 3 (Stage 2) */}
-          <div className="min-w-0 flex">
+          <div className={`min-w-0 flex ${stage < 2 ? 'hidden md:flex' : ''}`}>
             <AnimatePresence mode="wait">
               {stage >= 2 && (
                 <motion.div
@@ -832,7 +833,7 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
           </div>
 
           {/* Card 4 Summary List (Stage 3) */}
-          <div className="min-w-0 flex">
+          <div className={`min-w-0 flex ${stage < 3 ? 'hidden md:flex' : ''}`}>
             <AnimatePresence mode="wait">
               {stage >= 3 && (
                 <motion.div
@@ -1078,7 +1079,7 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
             </div>
           </motion.div>
 
-          <div className="min-w-0 flex">
+          <div className={`min-w-0 flex ${stage < 2 ? 'hidden lg:flex' : ''}`}>
             <AnimatePresence mode="wait">
               {stage >= 2 && (
                 <motion.div
@@ -1651,7 +1652,7 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
             const isCopied = copiedKey === copyKey;
 
             return (
-              <div key={idx} className="min-w-0 flex">
+              <div key={idx} className={`min-w-0 flex ${!showCase ? 'hidden md:flex' : ''}`}>
                 <AnimatePresence mode="wait">
                   {showCase && (
                     <motion.div
@@ -1663,6 +1664,7 @@ export const SlideRenderer: React.FC<SlideRendererProps> = ({
                       onClick={() =>
                         setOpenOutcomes((prev) => ({ ...prev, [idx]: !prev[idx] }))
                       }
+                      data-interactive="true"
                       className="w-full rounded-2xl bg-[#19243A] border border-[#2B3B58] hover:border-[#4CE0C2]/70 p-5 flex flex-col justify-between gap-4 cursor-pointer transition-colors"
                     >
                       <div>
